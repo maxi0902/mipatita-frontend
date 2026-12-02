@@ -163,6 +163,29 @@ h1, h2, h3 {
     padding: 20px;
 }
 
+/* --- Panel de administracion --- */
+.tabla-admin .miniatura {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    background-color: #ffffff;
+    border: 1px solid #eaeaea;
+}
+
+.vista-previa {
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: contain;
+    border: 1px solid #eaeaea;
+    padding: 6px;
+    background-color: #ffffff;
+}
+
+.nav-tabs .nav-link {
+    color: var(--verde);
+    font-weight: bold;
+}
+
 .titulo-seccion {
     border-bottom: 2px solid var(--azul);
     padding-bottom: 5px;
