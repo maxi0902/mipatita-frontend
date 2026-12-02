@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { Row, Col, Alert } from 'react-bootstrap';
 import productosService from '../services/productosService.js';
 import SeccionProductos from '../components/organisms/SeccionProductos.jsx';
 import Carrito from '../components/organisms/Carrito.jsx';
+import Cargando from '../components/atoms/Cargando.jsx';
 
 // PAGINA: Productos (catalogo + carrito)
 // props (vienen desde App):
@@ -14,8 +16,9 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
   const [productos, setProductos] = useState([]);   // lista que llega del servicio
   const [cargando, setCargando] = useState(true);   // true mientras se cargan
   const [mensaje, setMensaje] = useState('');       // mensaje debajo del carrito
+  const [error, setError] = useState('');           // error si la API no responde
 
-  // se ejecuta una sola vez al abrir la pagina
+  // se ejecuta una sola vez al abrir la pagina: pide los productos a Spring Boot (GET /api/productos)
   useEffect(() => {
     productosService.obtenerProductos()
       .then((datos) => {
@@ -23,7 +26,7 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
         setCargando(false);
       })
       .catch(() => {
-        setMensaje('No se pudieron cargar los productos.');
+        setError('No se pudieron cargar los productos. Revisa que la API esté encendida.');
         setCargando(false);
       });
   }, []);
@@ -68,10 +71,12 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
       {/* Grilla principal:
           celular/tablet  -> catalogo arriba y carrito abajo (12 + 12)
           pantalla grande -> catalogo a la izquierda (8) y carrito a la derecha (4) */}
-      <div className="row g-4">
-        <div className="col-12 col-lg-8">
+      <Row className="g-4">
+        <Col xs={12} lg={8}>
+          {error !== '' && <Alert variant="danger">{error}</Alert>}
+
           {cargando === true ? (
-            <p className="text-center">Cargando productos...</p>
+            <Cargando texto="Cargando productos..." />
           ) : (
             <>
               <SeccionProductos
@@ -86,17 +91,17 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
               />
             </>
           )}
-        </div>
+        </Col>
 
-        <div className="col-12 col-lg-4">
+        <Col xs={12} lg={4}>
           <Carrito
             carrito={carrito}
             mensaje={mensaje}
             onEliminar={onEliminar}
             onVaciar={manejarVaciar}
           />
-        </div>
-      </div>
+        </Col>
+      </Row>
     </>
   );
 }

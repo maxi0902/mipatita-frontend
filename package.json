@@ -1,19 +1,22 @@
 {
   "name": "mipatita-react",
   "private": true,
-  "version": "2.0.0",
-  "description": "MiPatita Shop - Evaluacion Sumativa 2 Fullstack II (React + Bootstrap + Karma/Jasmine)",
+  "version": "3.0.0",
+  "description": "MiPatita Shop - Examen Final Transversal Fullstack II (React + React-Bootstrap + Axios + Jest)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "karma start karma.conf.cjs",
-    "test:una-vez": "karma start karma.conf.cjs --single-run"
+    "test": "jest",
+    "test:cobertura": "jest --coverage",
+    "test:mirar": "jest --watch"
   },
   "dependencies": {
+    "axios": "^1.21.1",
     "bootstrap": "^5.3.8",
     "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.5"
   },
@@ -22,19 +25,12 @@
     "@babel/preset-env": "^7.29.7",
     "@babel/preset-react": "^7.29.7",
     "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^4.7.0",
-    "babel-loader": "^9.2.1",
-    "babel-plugin-istanbul": "^7.0.1",
-    "jasmine-core": "^4.6.1",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "^3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-jasmine": "^5.1.0",
-    "karma-jasmine-html-reporter": "^2.3.0",
-    "karma-webpack": "^5.0.1",
-    "puppeteer": "^24.43.1",
-    "vite": "^6.4.6",
-    "webpack": "^5.112.2"
+    "babel-jest": "^30.5.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "vite": "^6.4.6"
   }
 }

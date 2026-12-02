@@ -1,58 +1,41 @@
-import { render, screen, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import Productos from '../pages/Productos.jsx';
 import productosService from '../services/productosService.js';
+import { dibujar, PRODUCTOS } from './utilidades.jsx';
 
 // Pruebas de la pagina Productos usando un MOCK del servicio
-describe('Pagina Productos (con servicio simulado)', () => {
-  // productos falsos que va a "devolver" el servicio simulado
-  const productosMock = [
-    {
-      id: 1,
-      nombre: 'Comida Cachorro Mock',
-      categoria: 'Comidas Secas',
-      descripcion: 'Producto falso para cachorros',
-      precio: 1000,
-      imagen: '/assets/Comida1.jpg',
-      seccion: 'cachorros',
-      destacado: true
-    },
-    {
-      id: 2,
-      nombre: 'Comida Adulto Mock',
-      categoria: 'Comida Adultos',
-      descripcion: 'Producto falso para adultos',
-      precio: 2000,
-      imagen: '/assets/Comida3.jpg',
-      seccion: 'adultos',
-      destacado: false
-    }
-  ];
+describe('Página Productos (con servicio simulado)', () => {
+  function dibujarProductos() {
+    dibujar(<Productos carrito={[]} onAgregar={() => {}} onEliminar={() => {}} onVaciar={() => {}} />);
+  }
 
-  beforeEach(() => {
-    // MOCK: reemplazamos el servicio real (que usa fetch y necesita servidor)
-    // por uno falso que responde al tiro con nuestros productos de prueba.
-    // Asi probamos SOLO el componente, sin depender de internet ni del JSON.
-    spyOn(productosService, 'obtenerProductos').and.returnValue(Promise.resolve(productosMock));
-  });
+  test('muestra los productos que entrega el servicio, cada uno en su sección', async () => {
+    // MOCK: jest.spyOn reemplaza la funcion real (que llama a Spring Boot con Axios)
+    // por una falsa que responde al tiro con nuestros productos de prueba.
+    jest.spyOn(productosService, 'obtenerProductos').mockResolvedValue(PRODUCTOS);
 
-  it('#9 muestra los productos que entrega el servicio, cada uno en su seccion', async () => {
-    render(<Productos carrito={[]} onAgregar={() => {}} onEliminar={() => {}} onVaciar={() => {}} />);
+    dibujarProductos();
 
     // mientras la promesa no termina se ve el texto de carga
-    expect(screen.getByText('Cargando productos...')).toBeTruthy();
+    expect(screen.getByText('Cargando productos...')).toBeInTheDocument();
 
-    // findByText ESPERA a que el componente se actualice con los datos
-    expect(await screen.findByText('Comida Cachorro Mock')).toBeTruthy();
-    expect(screen.getByText('Comida Adulto Mock')).toBeTruthy();
-
-    // el componente si llamo al servicio
-    expect(productosService.obtenerProductos).toHaveBeenCalled();
+    // findByText ESPERA a que el componente se actualice con los datos (useEffect + useState)
+    expect(await screen.findByText('Comida Cachorro Mock')).toBeInTheDocument();
+    expect(productosService.obtenerProductos).toHaveBeenCalledTimes(1);
 
     // cada producto quedo en la seccion que le corresponde
     const secciones = document.querySelectorAll('.seccion-productos');
-    expect(secciones.length).toBe(2);
-    expect(within(secciones[0]).queryByText('Comida Cachorro Mock')).not.toBeNull();
-    expect(within(secciones[0]).queryByText('Comida Adulto Mock')).toBeNull();
-    expect(within(secciones[1]).queryByText('Comida Adulto Mock')).not.toBeNull();
+    expect(secciones).toHaveLength(2);
+    expect(within(secciones[0]).getByText('Comida Cachorro Mock')).toBeInTheDocument();
+    expect(within(secciones[0]).queryByText('Comida Adulto Mock')).not.toBeInTheDocument();
+    expect(within(secciones[1]).getByText('Comida Adulto Mock')).toBeInTheDocument();
+  });
+
+  test('si la API no responde, avisa con un mensaje de error', async () => {
+    jest.spyOn(productosService, 'obtenerProductos').mockRejectedValue(new Error('Network Error'));
+
+    dibujarProductos();
+
+    expect(await screen.findByText(/No se pudieron cargar los productos/)).toBeInTheDocument();
   });
 });
