@@ -1,83 +1,90 @@
-# MiPatita Shop 🐾 — Evaluación Sumativa 2 (Fullstack II)
+# MiPatita Shop 🐾 · Frontend (React)
 
-Tienda de artículos para mascotas hecha con **React**, **Bootstrap** y probada con **Karma + Jasmine**.
-Es la evolución del sitio de la Sumativa 1 (que estaba hecho con HTML, CSS y JavaScript).
+Tienda de artículos para mascotas hecha con **React**. Consume la API REST en **Spring Boot** del repositorio [mipatita-backend](https://github.com/maxi0902/mipatita-backend), que guarda los datos en **SQLite**.
 
-**Equipo:** Camila, Constanza, Maximiliano y Rodrigo.
+**Equipo:** Camila, Constanza, Maximiliano y Rodrigo · Fullstack II · Examen Final Transversal.
+
+| Tecnología | Para qué se usa |
+|---|---|
+| **React 19** + **Vite** | La interfaz y el servidor de desarrollo |
+| **React Router** | Las páginas, la ruta dinámica `/productos/:id` y las rutas protegidas |
+| **React-Bootstrap** | Componentes responsivos: `Navbar`, `Card`, `Row`/`Col`, `Form`, `Table`, `Modal`, `Tabs` |
+| **Axios** | Pide y manda datos a la API de Spring Boot (con el token JWT) |
+| **Jest** + **Testing Library** | 49 pruebas unitarias |
 
 ---
 
-## Cómo ejecutar el proyecto
+## Cómo ejecutarlo
 
-> Necesitas tener instalado **Node.js** (versión 18 o superior).
+> Se necesita **Node.js 18+** y la API encendida.
+
+1. Levantar la API (en la carpeta de `mipatita-backend`): `mvnw.cmd spring-boot:run` (Windows) o `./mvnw spring-boot:run`. Queda en `http://localhost:8080/api`.
+2. Levantar el frontend (en esta carpeta):
 
 ```bash
-# 1. instalar las dependencias (crea la carpeta node_modules)
-npm install
-
-# 2. levantar la página en modo desarrollo -> abrir http://localhost:5173
-npm run dev
+npm install     # instala las dependencias (crea node_modules)
+npm run dev     # abre http://localhost:5173
 ```
 
-## Cómo ejecutar las pruebas
+Los usuarios de prueba (uno ADMIN y uno CLIENTE) se crean solos al levantar la API; sus datos están en el README del backend. También se puede crear un cliente nuevo en `/registro`.
+
+## Pruebas (Jest)
 
 ```bash
-# abre Chrome con Karma + Jasmine y se queda mirando los cambios
-npm test
-
-# corre las 10 pruebas una sola vez y se cierra
-npm run test:una-vez
+npm test                 # corre las 49 pruebas
+npm run test:cobertura   # además muestra la cobertura (reporte en coverage/index.html)
 ```
 
-- Los resultados se ven en la **terminal** y en la **ventana de Chrome** que abre Karma.
-- El reporte de cobertura queda en `coverage/html/index.html` (se abre con el navegador).
-- Karma usa el Chrome que descarga **puppeteer** al hacer `npm install`, así funciona aunque el computador no tenga Google Chrome.
+| Archivo | Qué prueba |
+|---|---|
+| `carrito.spec.js` | Total, carrito inmutable, formato `$22.990` y `localStorage` |
+| `validaciones.spec.js` | Reglas de correo, mensaje, contraseña, teléfono y producto |
+| `api.spec.js` | El interceptor de Axios agrega `Authorization: Bearer` y lee los errores de Spring |
+| `productosService.spec.js` | CRUD con **Axios simulado** (`jest.mock`) |
+| `ProductoCard`, `Carrito`, `Navbar` | Props, eventos con `jest.fn()` y el estado del menú |
+| `FormularioContacto`, `Login`, `Registro`, `MiCuenta`, `ProductoFormulario` | Formularios: errores, `is-invalid`, datos enviados y errores 400/401/409 de la API |
+| `Productos`, `ProductoDetalle` | Servicio simulado con `jest.spyOn` y la ruta dinámica `/productos/:id` |
+| `AuthContext`, `RutaProtegida`, `AdminPanel` | Token en `localStorage`, acceso por rol y eliminar con confirmación |
+| `App.spec.jsx` | Flujo completo: ir a Productos, agregar y ver el contador del Navbar |
 
----
+## Rutas
 
-## Estructura del proyecto
+| Ruta | Quién entra | Página |
+|---|---|---|
+| `/`, `/productos`, `/nosotros`, `/contacto` | Todos | Páginas públicas |
+| `/productos/:id` | Todos | **Ruta dinámica**: detalle de un producto |
+| `/login`, `/registro` | Todos | Iniciar sesión y crear cuenta |
+| `/mi-cuenta` | Con sesión | Ver y editar mis datos |
+| `/admin` | Solo ADMIN | Tabla de productos y clientes |
+| `/admin/productos/nuevo` | Solo ADMIN | Crear producto |
+| `/admin/productos/:id/editar` | Solo ADMIN | Editar producto |
+
+Sin sesión, una ruta privada manda a `/login`; un CLIENTE que escribe `/admin` llega a `/no-autorizado`. La API también revisa el token y el rol, así que la protección es doble.
+
+## Estructura
 
 ```
-mipatita-react/
-├── public/                  archivos que se sirven tal cual
-│   ├── assets/              imágenes de los productos
-│   └── data/productos.json  "API" con la lista de productos
-├── src/
-│   ├── components/          componentes ordenados con Atomic Design
-│   │   ├── atoms/           Precio, MensajeError
-│   │   ├── molecules/       ProductoCard, TarjetaIntegrante
-│   │   └── organisms/       Navbar, Footer, Carrito, SeccionProductos, FormularioContacto
-│   ├── pages/               Inicio, Productos, Nosotros, Contacto
-│   ├── services/            productosService (trae los productos con fetch)
-│   ├── utils/               lógica pura: carrito.js y validaciones.js
-│   ├── styles/              estilos.css (colores de la marca)
-│   ├── tests/               las 10 pruebas (.spec.js / .spec.jsx)
-│   ├── App.jsx              componente principal: rutas + estado del carrito
-│   └── main.jsx             punto de entrada (monta React en index.html)
-├── index.html
-├── karma.conf.cjs           configuración de Karma + Jasmine + cobertura
-├── vite.config.js           configuración de Vite
-└── package.json             dependencias y comandos
+src/
+├── components/            Atomic Design
+│   ├── atoms/             Precio, Cargando
+│   ├── molecules/         ProductoCard, TarjetaIntegrante, CampoFormulario
+│   └── organisms/         Navbar, Footer, Carrito, SeccionProductos, FormularioContacto
+├── context/AuthContext.jsx   la sesión (usuario y token) para toda la app
+├── routes/RutaProtegida.jsx  bloquea páginas por sesión y por rol
+├── pages/                 Inicio, Productos, ProductoDetalle, Login, Registro, MiCuenta...
+│   └── admin/             AdminPanel, ProductoFormulario
+├── services/              api.js (Axios), productosService, authService, usuariosService
+├── utils/                 carrito.js, validaciones.js, sesion.js
+├── tests/                 las 49 pruebas (*.spec.js / *.spec.jsx)
+├── App.jsx                rutas + estado del carrito
+└── main.jsx               monta React con BrowserRouter y AuthProvider
 ```
 
-## Las 10 pruebas
+## Flujo de trabajo en Git
 
-| # | Archivo | Qué verifica |
-|---|---------|--------------|
-| 1 | carrito.spec.js | `calcularTotal` suma los precios (y da 0 con el carrito vacío) |
-| 2 | carrito.spec.js | agregar/eliminar devuelven un carrito nuevo sin cambiar el original |
-| 3 | validaciones.spec.js | `validarCorreo` solo acepta @duoc.cl, @profesor.duoc.cl y @gmail.com |
-| 4 | validaciones.spec.js | `validarMensaje` es obligatorio y máximo 500 caracteres |
-| 5 | ProductoCard.spec.jsx | la tarjeta muestra los datos que recibe por props |
-| 6 | ProductoCard.spec.jsx | el botón llama a `onAgregar` (mock con `jasmine.createSpy`) |
-| 7 | Carrito.spec.jsx | muestra cantidad y total, y la X avisa qué producto quitar |
-| 8 | FormularioContacto.spec.jsx | enviar vacío muestra 4 errores y marca los campos en rojo |
-| 9 | Productos.spec.jsx | muestra los productos del servicio simulado (mock con `spyOn`) |
-| 10 | App.spec.jsx | flujo: ir a Productos, agregar y el contador del Navbar sube a 1 |
+- `main`: versión entregable. `develop`: integración.
+- Cada cambio se hace en una rama (`feature/...`, `test/...`, `docs/...`), se sube y entra a `develop` con un **Pull Request**. Al final, `develop` entra a `main` con un PR de entrega.
 
----
+## Entrega (.zip)
 
-## Entrega (.ZIP)
-
-Comprimir la carpeta **sin** `node_modules` (tampoco hace falta `coverage` ni `dist`).
-Quien reciba el proyecto solo tiene que hacer `npm install` y después `npm run dev` o `npm test`.
+Comprimir la carpeta **sin** `node_modules`, `coverage` ni `dist` (se vuelven a crear con `npm install`, `npm run test:cobertura` y `npm run build`).
