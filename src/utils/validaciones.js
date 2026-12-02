@@ -1,19 +1,21 @@
 // =====================================================
-// Validaciones del formulario de contacto
+// Validaciones de los formularios (contacto, login, registro,
+// mi cuenta y productos).
 // Cada funcion recibe lo que escribio el usuario y devuelve:
 //   - un texto con el error, si algo esta mal
 //   - "" (texto vacio) si esta todo bien
+// Son las mismas reglas que revisa Spring Boot en el servidor.
 // =====================================================
 
-// Nombre: obligatorio y maximo 100 caracteres
-export function validarNombre(nombre) {
+// Nombre: obligatorio y con un maximo de caracteres (100 si no se indica)
+export function validarNombre(nombre, maximo = 100) {
   const valor = nombre.trim();
 
   if (valor === '') {
     return 'El nombre es obligatorio.';
   }
-  if (valor.length > 100) {
-    return 'El nombre no puede tener más de 100 caracteres.';
+  if (valor.length > maximo) {
+    return 'El nombre no puede tener más de ' + maximo + ' caracteres.';
   }
   return '';
 }
@@ -68,4 +70,79 @@ export function validarMensaje(mensaje) {
 // Sirve para todos los formularios: si devuelve true, no se envia nada.
 export function hayErrores(errores) {
   return Object.values(errores).some((error) => error !== '');
+}
+
+// ---------- Cuentas de usuario (login, registro y mi cuenta) ----------
+
+// Campo obligatorio generico (por ejemplo, la contrasena del login)
+export function validarObligatorio(valor, mensaje) {
+  if (valor.trim() === '') {
+    return mensaje;
+  }
+  return '';
+}
+
+// Correo de una cuenta: cualquier dominio, pero con formato nombre@dominio.cl
+export function validarCorreoCuenta(correo) {
+  const valor = correo.trim();
+
+  if (valor === '') {
+    return 'El correo es obligatorio.';
+  }
+  if (valor.length > 100) {
+    return 'El correo no puede tener más de 100 caracteres.';
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor)) {
+    return 'Escribe un correo válido, por ejemplo: nombre@correo.cl';
+  }
+  return '';
+}
+
+// Contrasena nueva: entre 8 y 64 caracteres, con letras y numeros
+export function validarPassword(password) {
+  if (password === '') {
+    return 'La contraseña es obligatoria.';
+  }
+  if (password.length < 8) {
+    return 'La contraseña debe tener al menos 8 caracteres.';
+  }
+  if (password.length > 64) {
+    return 'La contraseña no puede tener más de 64 caracteres.';
+  }
+  if (!/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    return 'La contraseña debe tener letras y números.';
+  }
+  return '';
+}
+
+// Repetir contrasena: tiene que ser igual a la primera
+export function validarConfirmacion(password, confirmacion) {
+  if (confirmacion === '') {
+    return 'Repite la contraseña.';
+  }
+  if (password !== confirmacion) {
+    return 'Las contraseñas no coinciden.';
+  }
+  return '';
+}
+
+// Telefono: es opcional, pero si se escribe debe tener entre 8 y 15 numeros
+export function validarTelefono(telefono) {
+  const valor = telefono.trim();
+
+  if (valor === '') {
+    return '';
+  }
+  if (!/^\+?[0-9 ]{8,15}$/.test(valor)) {
+    return 'El teléfono debe tener entre 8 y 15 números (puede empezar con +).';
+  }
+  return '';
+}
+
+// Direccion: opcional, maximo 150 caracteres
+export function validarDireccion(direccion) {
+  if (direccion.trim().length > 150) {
+    return 'La dirección no puede tener más de 150 caracteres.';
+  }
+  return '';
 }
