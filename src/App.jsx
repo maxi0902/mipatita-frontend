@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
+import { Container } from 'react-bootstrap';
 
 // organismos que se ven en todas las paginas
 import Navbar from './components/organisms/Navbar.jsx';
@@ -53,7 +54,7 @@ function App() {
     <div className="d-flex flex-column min-vh-100">
       <Navbar cantidadCarrito={carrito.length} />
 
-      <main className="container flex-grow-1 my-4">
+      <Container as="main" className="flex-grow-1 my-4">
         <div className="contenido-principal">
           {/* segun la URL se muestra una pagina u otra */}
           <Routes>
@@ -73,7 +74,7 @@ function App() {
             <Route path="/contacto" element={<Contacto />} />
           </Routes>
         </div>
-      </main>
+      </Container>
 
       <Footer />
     </div>

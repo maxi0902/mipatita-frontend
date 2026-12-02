@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { Row, Col, Image } from 'react-bootstrap';
 import productosService from '../services/productosService.js';
 import ProductoCard from '../components/molecules/ProductoCard.jsx';
 
@@ -30,8 +31,8 @@ function Inicio() {
     <>
       {/* Bienvenida: en celular el texto va arriba y la foto abajo,
           desde tablet (md) quedan lado a lado (6 + 6 columnas) */}
-      <section className="row align-items-center g-4 mb-5">
-        <div className="col-12 col-md-6 text-center text-md-start">
+      <Row as="section" className="align-items-center g-4 mb-5">
+        <Col xs={12} md={6} className="text-center text-md-start">
           <h2>Bienvenido a MiPatita Shop</h2>
           <p>
             En MiPatita Shop encontrarás todo lo que necesitas para cuidar,
@@ -42,16 +43,19 @@ function Inicio() {
             seleccionados pensando en su bienestar, comodidad y diversión.
           </p>
           <Link to="/productos" className="btn btn-patita btn-lg">Ver productos</Link>
-        </div>
+        </Col>
 
-        <div className="col-12 col-md-6">
-          <img
+        <Col xs={12} md={6}>
+          {/* fluid = la imagen se achica con la pantalla; rounded = bordes redondos */}
+          <Image
             src="/assets/Perro_menu_productos.jpg"
             alt="Dos cachorros blancos en brazos de su dueña"
-            className="img-fluid rounded-3 imagen-inicio"
+            fluid
+            rounded
+            className="imagen-inicio"
           />
-        </div>
-      </section>
+        </Col>
+      </Row>
 
       <section>
         <h2 className="text-center">Productos destacados</h2>
@@ -60,14 +64,14 @@ function Inicio() {
           más feliz el día a día de tu mascota.
         </p>
 
-        <div className="row g-4">
+        <Row className="g-4">
           {destacados.map((producto) => (
-            <div className="col-12 col-sm-6 col-lg-4" key={producto.id}>
+            <Col xs={12} sm={6} lg={4} key={producto.id}>
               {/* reutilizamos la misma tarjeta, pero sin boton */}
               <ProductoCard producto={producto} mostrarBoton={false} />
-            </div>
+            </Col>
           ))}
-        </div>
+        </Row>
       </section>
     </>
   );

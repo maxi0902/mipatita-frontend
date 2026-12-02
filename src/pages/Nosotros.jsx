@@ -1,3 +1,4 @@
+import { Row, Col, Ratio } from 'react-bootstrap';
 import TarjetaIntegrante from '../components/molecules/TarjetaIntegrante.jsx';
 
 // lista del equipo (la recorremos con map para no repetir codigo)
@@ -29,29 +30,29 @@ function Nosotros() {
 
       <h3 className="mt-5 mb-3">Nuestro equipo</h3>
       {/* celular: 2 tarjetas por fila (col-6) | desde tablet: 4 por fila (col-md-3) */}
-      <div className="row g-3">
+      <Row className="g-3">
         {integrantes.map((integrante) => (
-          <div className="col-6 col-md-3" key={integrante.nombre}>
+          <Col xs={6} md={3} key={integrante.nombre}>
             <TarjetaIntegrante
               nombre={integrante.nombre}
               rol={integrante.rol}
               icono={integrante.icono}
             />
-          </div>
+          </Col>
         ))}
-      </div>
+      </Row>
 
       <div className="video-nosotros">
         <h3>¡Un momento divertido! 📹</h3>
-        {/* ratio-16x9 de Bootstrap hace que el video se achique sin deformarse */}
-        <div className="ratio ratio-16x9 video-contenedor">
+        {/* Ratio 16x9 hace que el video se achique sin deformarse */}
+        <Ratio aspectRatio="16x9" className="video-contenedor">
           <iframe
             src="https://www.youtube.com/embed/sshZ8B7YQDY"
             title="Video de mascotas"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           ></iframe>
-        </div>
+        </Ratio>
       </div>
     </section>
   );

@@ -1,11 +1,12 @@
+import { Row, Col } from 'react-bootstrap';
 import FormularioContacto from '../components/organisms/FormularioContacto.jsx';
 
 // PAGINA: Contacto
 function Contacto() {
   return (
-    <section id="contacto" className="row justify-content-center">
+    <Row as="section" id="contacto" className="justify-content-center">
       {/* el formulario no ocupa todo el ancho en pantallas grandes */}
-      <div className="col-12 col-md-10 col-lg-8">
+      <Col xs={12} md={10} lg={8}>
         <h2 className="text-center">Contáctanos 🐾</h2>
         <p className="text-center mb-4">
           Si tienes alguna duda, sugerencia o quieres saber más sobre
@@ -13,8 +14,8 @@ function Contacto() {
         </p>
 
         <FormularioContacto />
-      </div>
-    </section>
+      </Col>
+    </Row>
   );
 }
 
