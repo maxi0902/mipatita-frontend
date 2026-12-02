@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react';
+import { Row, Col } from 'react-bootstrap';
 import productosService from '../services/productosService.js';
 import SeccionProductos from '../components/organisms/SeccionProductos.jsx';
 import Carrito from '../components/organisms/Carrito.jsx';
+import Cargando from '../components/atoms/Cargando.jsx';
 
 // PAGINA: Productos (catalogo + carrito)
 // props (vienen desde App):
@@ -68,10 +70,10 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
       {/* Grilla principal:
           celular/tablet  -> catalogo arriba y carrito abajo (12 + 12)
           pantalla grande -> catalogo a la izquierda (8) y carrito a la derecha (4) */}
-      <div className="row g-4">
-        <div className="col-12 col-lg-8">
+      <Row className="g-4">
+        <Col xs={12} lg={8}>
           {cargando === true ? (
-            <p className="text-center">Cargando productos...</p>
+            <Cargando texto="Cargando productos..." />
           ) : (
             <>
               <SeccionProductos
@@ -86,17 +88,17 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
               />
             </>
           )}
-        </div>
+        </Col>
 
-        <div className="col-12 col-lg-4">
+        <Col xs={12} lg={4}>
           <Carrito
             carrito={carrito}
             mensaje={mensaje}
             onEliminar={onEliminar}
             onVaciar={manejarVaciar}
           />
-        </div>
-      </div>
+        </Col>
+      </Row>
     </>
   );
 }

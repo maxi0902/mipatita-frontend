@@ -63,3 +63,9 @@ export function validarMensaje(mensaje) {
   }
   return '';
 }
+
+// Revisa un objeto de errores { campo: "mensaje" } y dice si queda alguno.
+// Sirve para todos los formularios: si devuelve true, no se envia nada.
+export function hayErrores(errores) {
+  return Object.values(errores).some((error) => error !== '');
+}

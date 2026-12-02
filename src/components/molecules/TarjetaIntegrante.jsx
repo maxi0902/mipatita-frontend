@@ -1,3 +1,5 @@
+import { Card } from 'react-bootstrap';
+
 // MOLECULA: tarjeta con un integrante del equipo
 // props:
 //   - nombre: nombre del integrante
@@ -5,13 +7,13 @@
 //   - icono:  emoji que se muestra arriba
 function TarjetaIntegrante({ nombre, rol, icono }) {
   return (
-    <div className="card h-100 text-center tarjeta-integrante">
-      <div className="card-body">
+    <Card className="h-100 text-center tarjeta-integrante">
+      <Card.Body>
         <p className="icono-integrante">{icono}</p>
-        <h4 className="h6 mb-1">{nombre}</h4>
-        <p className="small text-muted mb-0">{rol}</p>
-      </div>
-    </div>
+        <Card.Title as="h4" className="h6 mb-1">{nombre}</Card.Title>
+        <Card.Text className="small text-muted">{rol}</Card.Text>
+      </Card.Body>
+    </Card>
   );
 }
 

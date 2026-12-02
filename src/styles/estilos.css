@@ -66,7 +66,10 @@ h1, h2, h3 {
     color: #333;
 }
 
+/* variant="carrito" de React-Bootstrap -> clase btn-carrito */
 .btn-carrito {
+    --bs-btn-active-bg: #ffffff;
+    --bs-btn-active-color: #333;
     background-color: var(--amarillo);
     color: #333;
     font-weight: bold;
@@ -86,7 +89,12 @@ h1, h2, h3 {
 }
 
 /* --- Botones con los colores de la marca --- */
+/* variant="patita" de React-Bootstrap -> clase btn-patita */
 .btn-patita {
+    --bs-btn-active-bg: var(--verde-oscuro);
+    --bs-btn-active-color: #ffffff;
+    --bs-btn-disabled-bg: var(--verde);
+    --bs-btn-disabled-color: #ffffff;
     background-color: var(--verde);
     color: #ffffff;
     font-weight: bold;
@@ -181,8 +189,9 @@ h1, h2, h3 {
     margin: 0 auto;
 }
 
-/* --- Formulario de contacto --- */
-.formulario-contacto label {
+/* --- Formularios (contacto, login, registro, mi cuenta, productos) --- */
+.formulario-contacto label,
+.formulario-patita label {
     font-weight: bold;
     color: var(--verde);
 }
