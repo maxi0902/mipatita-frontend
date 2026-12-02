@@ -218,6 +218,18 @@ h1, h2, h3 {
     color: var(--verde);
 }
 
+/* tarjeta blanca de login y registro */
+.tarjeta-formulario {
+    border-top: 4px solid var(--verde);
+}
+
+/* el menu de la sesion (Iniciar sesion / nombre del usuario) */
+.menu-principal .dropdown-menu .dropdown-item.active,
+.menu-principal .dropdown-menu .dropdown-item:active {
+    background-color: var(--amarillo);
+    color: #333;
+}
+
 .contador {
     color: #666;
     font-size: 0.85rem;
@@ -249,7 +261,10 @@ h1, h2, h3 {
     .contenido-principal {
         padding: 18px;
     }
+}
 
+/* celulares y tablets: el menu se abre hacia abajo (navbar expand="lg") */
+@media (max-width: 991.98px) {
     .menu-principal .nav-link {
         margin: 4px 0;
     }

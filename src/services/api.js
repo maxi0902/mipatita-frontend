@@ -42,3 +42,13 @@ export function mensajeDeError(error, porDefecto = 'No se pudo conectar con el s
 }
 
 export default api;
+
+// Errores de cada campo que manda Spring Boot cuando responde 400:
+// { errores: { nombre: "El nombre es obligatorio." } } -> se muestran bajo cada campo
+export function erroresDeCampos(error) {
+  const respuesta = error && error.response;
+  if (respuesta && respuesta.status === 400 && respuesta.data && respuesta.data.errores) {
+    return respuesta.data.errores;
+  }
+  return {};
+}

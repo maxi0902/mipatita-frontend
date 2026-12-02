@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import App from '../App.jsx';
+import { AuthProvider } from '../context/AuthContext.jsx';
 import productosService from '../services/productosService.js';
 
 // Prueba del FLUJO DEL USUARIO en la app completa
@@ -32,7 +33,9 @@ describe('App completa (flujo del usuario)', () => {
     // MemoryRouter es un router "de mentira" para las pruebas (parte en "/")
     render(
       <MemoryRouter initialEntries={['/']}>
-        <App />
+        <AuthProvider>
+          <App />
+        </AuthProvider>
       </MemoryRouter>
     );
 

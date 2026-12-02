@@ -12,6 +12,14 @@ import Productos from './pages/Productos.jsx';
 import ProductoDetalle from './pages/ProductoDetalle.jsx';
 import Nosotros from './pages/Nosotros.jsx';
 import Contacto from './pages/Contacto.jsx';
+import Login from './pages/Login.jsx';
+import Registro from './pages/Registro.jsx';
+import MiCuenta from './pages/MiCuenta.jsx';
+import NoAutorizado from './pages/NoAutorizado.jsx';
+import NoEncontrada from './pages/NoEncontrada.jsx';
+
+// componente que protege las paginas privadas
+import RutaProtegida from './routes/RutaProtegida.jsx';
 
 // funciones con la logica del carrito
 import { agregarProducto, eliminarProducto, cargarCarrito, guardarCarrito } from './utils/carrito.js';
@@ -75,6 +83,22 @@ function App() {
             <Route path="/productos/:id" element={<ProductoDetalle onAgregar={agregarAlCarrito} />} />
             <Route path="/nosotros" element={<Nosotros />} />
             <Route path="/contacto" element={<Contacto />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Registro />} />
+
+            {/* RUTA PRIVADA: solo con sesion iniciada */}
+            <Route
+              path="/mi-cuenta"
+              element={
+                <RutaProtegida>
+                  <MiCuenta />
+                </RutaProtegida>
+              }
+            />
+
+            <Route path="/no-autorizado" element={<NoAutorizado />} />
+            {/* cualquier otra URL -> pagina 404 */}
+            <Route path="*" element={<NoEncontrada />} />
           </Routes>
         </div>
       </Container>

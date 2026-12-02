@@ -1,16 +1,27 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Navbar as BarraBootstrap, Nav, Container, Badge } from 'react-bootstrap';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Navbar as BarraBootstrap, Nav, NavDropdown, Container, Badge } from 'react-bootstrap';
+import { useAuth } from '../../context/AuthContext.jsx';
 
 // ORGANISMO: encabezado + menu de navegacion (Navbar de React-Bootstrap)
 // props:
 //   - cantidadCarrito: numero de productos que hay en el carrito
+// La sesion (usuario, esAdmin) la lee del AuthContext con useAuth().
 function Navbar({ cantidadCarrito }) {
+  const { usuario, esAdmin, cerrarSesion } = useAuth();
+  const navegar = useNavigate();
+
   // estado para abrir y cerrar el menu en celulares (boton hamburguesa)
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   function cerrarMenu() {
     setMenuAbierto(false);
+  }
+
+  function salir() {
+    cerrarSesion();
+    cerrarMenu();
+    navegar('/');
   }
 
   return (
@@ -20,11 +31,11 @@ function Navbar({ cantidadCarrito }) {
         <p className="mb-0">Artículos para Mascotas 🐾</p>
       </div>
 
-      {/* expand="md": desde tablet (768px) el menu se ve completo,
-          en celulares se esconde detras del boton hamburguesa.
+      {/* expand="lg": desde 992px el menu se ve completo,
+          en celulares y tablets se esconde detras del boton hamburguesa.
           expanded + onToggle: el estado menuAbierto decide si se ve o no */}
       <BarraBootstrap
-        expand="md"
+        expand="lg"
         variant="dark"
         className="menu-principal"
         expanded={menuAbierto}
@@ -52,6 +63,22 @@ function Navbar({ cantidadCarrito }) {
               <Nav.Item as="li">
                 <Nav.Link as={NavLink} to="/contacto" onClick={cerrarMenu}>Contáctanos</Nav.Link>
               </Nav.Item>
+            </Nav>
+
+            {/* parte de la sesion: cambia segun si hay usuario o no */}
+            <Nav className="me-lg-2 menu-sesion">
+              {usuario === null ? (
+                <Nav.Link as={NavLink} to="/login" onClick={cerrarMenu}>Iniciar sesión</Nav.Link>
+              ) : (
+                <NavDropdown title={'👤 ' + usuario.nombre.split(' ')[0]} id="menu-usuario" align="end">
+                  <NavDropdown.Item as={Link} to="/mi-cuenta" onClick={cerrarMenu}>Mi cuenta</NavDropdown.Item>
+                  {esAdmin && (
+                    <NavDropdown.Item as={Link} to="/admin" onClick={cerrarMenu}>Panel de administración</NavDropdown.Item>
+                  )}
+                  <NavDropdown.Divider />
+                  <NavDropdown.Item as="button" onClick={salir}>Cerrar sesión</NavDropdown.Item>
+                </NavDropdown>
+              )}
             </Nav>
 
             {/* es un link (lleva a otra pagina) con forma de boton */}
