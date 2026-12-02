@@ -17,6 +17,8 @@ import Registro from './pages/Registro.jsx';
 import MiCuenta from './pages/MiCuenta.jsx';
 import NoAutorizado from './pages/NoAutorizado.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
+import AdminPanel from './pages/admin/AdminPanel.jsx';
+import ProductoFormulario from './pages/admin/ProductoFormulario.jsx';
 
 // componente que protege las paginas privadas
 import RutaProtegida from './routes/RutaProtegida.jsx';
@@ -92,6 +94,32 @@ function App() {
               element={
                 <RutaProtegida>
                   <MiCuenta />
+                </RutaProtegida>
+              }
+            />
+
+            {/* RUTAS PRIVADAS SOLO PARA EL ADMIN (un CLIENTE va a /no-autorizado) */}
+            <Route
+              path="/admin"
+              element={
+                <RutaProtegida roles={['ADMIN']}>
+                  <AdminPanel />
+                </RutaProtegida>
+              }
+            />
+            <Route
+              path="/admin/productos/nuevo"
+              element={
+                <RutaProtegida roles={['ADMIN']}>
+                  <ProductoFormulario />
+                </RutaProtegida>
+              }
+            />
+            <Route
+              path="/admin/productos/:id/editar"
+              element={
+                <RutaProtegida roles={['ADMIN']}>
+                  <ProductoFormulario />
                 </RutaProtegida>
               }
             />

@@ -146,3 +146,55 @@ export function validarDireccion(direccion) {
   }
   return '';
 }
+
+// ---------- Productos (formulario del panel de administracion) ----------
+
+// Revisa TODOS los campos de un producto y devuelve un objeto con el error de cada uno.
+// El precio llega como texto desde el <input>, por eso se convierte a numero.
+export function validarProducto(producto) {
+  const errores = { nombre: '', categoria: '', descripcion: '', precio: '', imagen: '', seccion: '' };
+
+  const nombre = producto.nombre.trim();
+  if (nombre === '') {
+    errores.nombre = 'El nombre es obligatorio.';
+  } else if (nombre.length > 100) {
+    errores.nombre = 'El nombre no puede tener más de 100 caracteres.';
+  }
+
+  const categoria = producto.categoria.trim();
+  if (categoria === '') {
+    errores.categoria = 'La categoría es obligatoria.';
+  } else if (categoria.length > 60) {
+    errores.categoria = 'La categoría no puede tener más de 60 caracteres.';
+  }
+
+  const descripcion = producto.descripcion.trim();
+  if (descripcion === '') {
+    errores.descripcion = 'La descripción es obligatoria.';
+  } else if (descripcion.length > 500) {
+    errores.descripcion = 'La descripción no puede tener más de 500 caracteres.';
+  }
+
+  const precioTexto = String(producto.precio).trim();
+  const precio = Number(precioTexto);
+  if (precioTexto === '') {
+    errores.precio = 'El precio es obligatorio.';
+  } else if (!Number.isInteger(precio) || precio <= 0) {
+    errores.precio = 'El precio debe ser un número entero mayor que 0.';
+  } else if (precio > 9999999) {
+    errores.precio = 'El precio no puede ser mayor a $9.999.999.';
+  }
+
+  const imagen = producto.imagen.trim();
+  if (imagen === '') {
+    errores.imagen = 'La imagen es obligatoria.';
+  } else if (!imagen.startsWith('/') && !imagen.startsWith('http')) {
+    errores.imagen = 'Escribe una ruta (/assets/...) o una dirección web (https://...).';
+  }
+
+  if (producto.seccion !== 'cachorros' && producto.seccion !== 'adultos') {
+    errores.seccion = 'Elige una sección.';
+  }
+
+  return errores;
+}
