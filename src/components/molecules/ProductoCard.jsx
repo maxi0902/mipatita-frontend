@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { Card, Button } from 'react-bootstrap';
 import Precio from '../atoms/Precio.jsx';
 
@@ -18,7 +19,10 @@ function ProductoCard({ producto, mostrarBoton, onAgregar }) {
 
       <Card.Body className="d-flex flex-column text-center">
         <p className="categoria">{producto.categoria}</p>
-        <Card.Title as="h4" className="h5">{producto.nombre}</Card.Title>
+        {/* el nombre lleva al detalle: ruta dinamica /productos/:id */}
+        <Card.Title as="h4" className="h5">
+          <Link to={'/productos/' + producto.id} className="enlace-producto">{producto.nombre}</Link>
+        </Card.Title>
         <Card.Text>{producto.descripcion}</Card.Text>
 
         <Precio valor={producto.precio} />
