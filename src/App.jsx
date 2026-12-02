@@ -9,6 +9,7 @@ import Footer from './components/organisms/Footer.jsx';
 // paginas
 import Inicio from './pages/Inicio.jsx';
 import Productos from './pages/Productos.jsx';
+import ProductoDetalle from './pages/ProductoDetalle.jsx';
 import Nosotros from './pages/Nosotros.jsx';
 import Contacto from './pages/Contacto.jsx';
 
@@ -70,6 +71,8 @@ function App() {
                 />
               }
             />
+            {/* RUTA DINAMICA: :id cambia segun el producto (/productos/1, /productos/2...) */}
+            <Route path="/productos/:id" element={<ProductoDetalle onAgregar={agregarAlCarrito} />} />
             <Route path="/nosotros" element={<Nosotros />} />
             <Route path="/contacto" element={<Contacto />} />
           </Routes>
