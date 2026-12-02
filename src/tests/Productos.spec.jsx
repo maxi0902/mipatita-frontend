@@ -1,4 +1,5 @@
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import Productos from '../pages/Productos.jsx';
 import productosService from '../services/productosService.js';
 
@@ -36,7 +37,11 @@ describe('Pagina Productos (con servicio simulado)', () => {
   });
 
   it('#9 muestra los productos que entrega el servicio, cada uno en su seccion', async () => {
-    render(<Productos carrito={[]} onAgregar={() => {}} onEliminar={() => {}} onVaciar={() => {}} />);
+    render(
+      <MemoryRouter>
+        <Productos carrito={[]} onAgregar={() => {}} onEliminar={() => {}} onVaciar={() => {}} />
+      </MemoryRouter>
+    );
 
     // mientras la promesa no termina se ve el texto de carga
     expect(screen.getByText('Cargando productos...')).toBeTruthy();

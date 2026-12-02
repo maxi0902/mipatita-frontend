@@ -1,5 +1,11 @@
 import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import ProductoCard from '../components/molecules/ProductoCard.jsx';
+
+// la tarjeta tiene un Link al detalle, por eso la dibujamos dentro de un router de prueba
+function dibujar(componente) {
+  return render(<MemoryRouter>{componente}</MemoryRouter>);
+}
 
 // Pruebas del componente ProductoCard (props y eventos)
 describe('Componente ProductoCard', () => {
@@ -16,7 +22,7 @@ describe('Componente ProductoCard', () => {
   };
 
   it('#5 muestra los datos que recibe por props', () => {
-    render(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={() => {}} />);
+    dibujar(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={() => {}} />);
 
     // buscamos en la pantalla los textos que le mandamos por props
     expect(screen.getByText('Snack de Prueba')).toBeTruthy();
@@ -30,7 +36,7 @@ describe('Componente ProductoCard', () => {
     // MOCK de funcion: un "espia" que recuerda si lo llamaron y con que datos
     const onAgregarEspia = jasmine.createSpy('onAgregar');
 
-    render(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={onAgregarEspia} />);
+    dibujar(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={onAgregarEspia} />);
 
     // simulamos el click del usuario
     fireEvent.click(screen.getByText('Agregar al carrito'));
