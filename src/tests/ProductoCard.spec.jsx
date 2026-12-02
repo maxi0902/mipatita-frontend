@@ -1,15 +1,10 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { screen, fireEvent } from '@testing-library/react';
 import ProductoCard from '../components/molecules/ProductoCard.jsx';
-
-// la tarjeta tiene un Link al detalle, por eso la dibujamos dentro de un router de prueba
-function dibujar(componente) {
-  return render(<MemoryRouter>{componente}</MemoryRouter>);
-}
+import { dibujar } from './utilidades.jsx';
 
 // Pruebas del componente ProductoCard (props y eventos)
 describe('Componente ProductoCard', () => {
-  // producto de prueba (mock de datos) para no depender de productos.json
+  // producto de prueba (mock de datos) para no depender de la base de datos
   const productoMock = {
     id: 99,
     nombre: 'Snack de Prueba',
@@ -21,27 +16,31 @@ describe('Componente ProductoCard', () => {
     destacado: false
   };
 
-  it('#5 muestra los datos que recibe por props', () => {
+  test('muestra los datos que recibe por props', () => {
     dibujar(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={() => {}} />);
 
-    // buscamos en la pantalla los textos que le mandamos por props
-    expect(screen.getByText('Snack de Prueba')).toBeTruthy();
-    expect(screen.getByText('Snacks')).toBeTruthy();
-    expect(screen.getByText('Producto inventado solo para la prueba')).toBeTruthy();
-    expect(screen.getByText('$12.990')).toBeTruthy(); // precio con formato chileno
-    expect(screen.getByAltText('Snack de Prueba')).toBeTruthy(); // imagen con texto alternativo
+    expect(screen.getByText('Snack de Prueba')).toBeInTheDocument();
+    expect(screen.getByText('Snacks')).toBeInTheDocument();
+    expect(screen.getByText('Producto inventado solo para la prueba')).toBeInTheDocument();
+    expect(screen.getByText('$12.990')).toBeInTheDocument();          // precio con formato chileno
+    expect(screen.getByAltText('Snack de Prueba')).toBeInTheDocument(); // imagen con texto alternativo
   });
 
-  it('#6 al hacer click en "Agregar al carrito" llama a onAgregar con el producto', () => {
-    // MOCK de funcion: un "espia" que recuerda si lo llamaron y con que datos
-    const onAgregarEspia = jasmine.createSpy('onAgregar');
+  test('al hacer click en "Agregar al carrito" llama a onAgregar con el producto', () => {
+    // MOCK de funcion: jest.fn() recuerda si la llamaron y con que datos
+    const onAgregarMock = jest.fn();
 
-    dibujar(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={onAgregarEspia} />);
+    dibujar(<ProductoCard producto={productoMock} mostrarBoton={true} onAgregar={onAgregarMock} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Agregar al carrito' }));
 
-    // simulamos el click del usuario
-    fireEvent.click(screen.getByText('Agregar al carrito'));
+    expect(onAgregarMock).toHaveBeenCalledTimes(1);
+    expect(onAgregarMock).toHaveBeenCalledWith(productoMock);
+  });
 
-    expect(onAgregarEspia).toHaveBeenCalledTimes(1);
-    expect(onAgregarEspia).toHaveBeenCalledWith(productoMock);
+  test('sin mostrarBoton no hay botón, y el nombre lleva al detalle /productos/:id', () => {
+    dibujar(<ProductoCard producto={productoMock} mostrarBoton={false} />);
+
+    expect(screen.queryByRole('button', { name: 'Agregar al carrito' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Snack de Prueba' })).toHaveAttribute('href', '/productos/99');
   });
 });

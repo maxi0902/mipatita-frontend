@@ -3,28 +3,35 @@ import Carrito from '../components/organisms/Carrito.jsx';
 
 // Pruebas del componente Carrito (lo que se muestra en el DOM)
 describe('Componente Carrito', () => {
-  it('#7 muestra la cantidad, el total y el boton X avisa que producto quitar', () => {
-    // carrito simulado con 2 productos
+  test('muestra la cantidad, el total y el botón X avisa qué producto quitar', () => {
     const carritoMock = [
       { id: 1, nombre: 'Producto A', precio: 10000 },
       { id: 2, nombre: 'Producto B', precio: 5990 }
     ];
-    const onEliminarEspia = jasmine.createSpy('onEliminar');
+    const onEliminarMock = jest.fn();
 
     const { container } = render(
-      <Carrito carrito={carritoMock} mensaje="" onEliminar={onEliminarEspia} onVaciar={() => {}} />
+      <Carrito carrito={carritoMock} mensaje="" onEliminar={onEliminarMock} onVaciar={() => {}} />
     );
 
-    // revisamos el DOM: cantidad y total
-    expect(container.querySelector('#cantidadCarrito').textContent).toBe('2');
-    expect(container.querySelector('#totalCarrito').textContent).toBe('$15.990');
-
-    // hay un <li> por cada producto
-    expect(container.querySelectorAll('#listaCarrito li').length).toBe(2);
+    expect(container.querySelector('#cantidadCarrito')).toHaveTextContent('2');
+    expect(container.querySelector('#totalCarrito')).toHaveTextContent('$15.990');
+    expect(container.querySelectorAll('#listaCarrito li')).toHaveLength(2);
 
     // click en la X del segundo producto (posicion 1)
-    const botonesQuitar = screen.getAllByText('X');
-    fireEvent.click(botonesQuitar[1]);
-    expect(onEliminarEspia).toHaveBeenCalledWith(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Quitar Producto B' }));
+    expect(onEliminarMock).toHaveBeenCalledWith(1);
+  });
+
+  test('vacío muestra un aviso y el botón "Vaciar carrito" llama a onVaciar', () => {
+    const onVaciarMock = jest.fn();
+
+    render(<Carrito carrito={[]} mensaje="Carrito vaciado" onEliminar={() => {}} onVaciar={onVaciarMock} />);
+
+    expect(screen.getByText('Tu carrito está vacío')).toBeInTheDocument();
+    expect(screen.getByText('Carrito vaciado')).toBeInTheDocument(); // el mensaje llega por props
+
+    fireEvent.click(screen.getByRole('button', { name: 'Vaciar carrito' }));
+    expect(onVaciarMock).toHaveBeenCalledTimes(1);
   });
 });
