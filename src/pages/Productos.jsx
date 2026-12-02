@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Row, Col } from 'react-bootstrap';
+import { Row, Col, Alert } from 'react-bootstrap';
 import productosService from '../services/productosService.js';
 import SeccionProductos from '../components/organisms/SeccionProductos.jsx';
 import Carrito from '../components/organisms/Carrito.jsx';
@@ -16,8 +16,9 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
   const [productos, setProductos] = useState([]);   // lista que llega del servicio
   const [cargando, setCargando] = useState(true);   // true mientras se cargan
   const [mensaje, setMensaje] = useState('');       // mensaje debajo del carrito
+  const [error, setError] = useState('');           // error si la API no responde
 
-  // se ejecuta una sola vez al abrir la pagina
+  // se ejecuta una sola vez al abrir la pagina: pide los productos a Spring Boot (GET /api/productos)
   useEffect(() => {
     productosService.obtenerProductos()
       .then((datos) => {
@@ -25,7 +26,7 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
         setCargando(false);
       })
       .catch(() => {
-        setMensaje('No se pudieron cargar los productos.');
+        setError('No se pudieron cargar los productos. Revisa que la API esté encendida.');
         setCargando(false);
       });
   }, []);
@@ -72,6 +73,8 @@ function Productos({ carrito, onAgregar, onEliminar, onVaciar }) {
           pantalla grande -> catalogo a la izquierda (8) y carrito a la derecha (4) */}
       <Row className="g-4">
         <Col xs={12} lg={8}>
+          {error !== '' && <Alert variant="danger">{error}</Alert>}
+
           {cargando === true ? (
             <Cargando texto="Cargando productos..." />
           ) : (
